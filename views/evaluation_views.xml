@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_acs_patient_evaluation_form_bp_arms" model="ir.ui.view">
+        <field name="name">acs.patient.evaluation.form.bp.arms</field>
+        <field name="model">acs.patient.evaluation</field>
+        <field name="inherit_id" ref="acs_hms.view_acs_patient_evaluation_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//label[@for='systolic_bp']" position="attributes">
+                <attribute name="string">Systolic/Diastolic BP (Left Arm)</attribute>
+                <attribute name="invisible">state in ['cancel','done'] and not systolic_bp and not diastolic_bp and (systolic_bp_right or diastolic_bp_right)</attribute>
+            </xpath>
+            <xpath expr="//div[@name='div_systolic_bp']" position="attributes">
+                <attribute name="invisible">state in ['cancel','done'] and not systolic_bp and not diastolic_bp and (systolic_bp_right or diastolic_bp_right)</attribute>
+            </xpath>
+            <xpath expr="//div[@name='div_systolic_bp']" position="after">
+                <label string="Systolic/Diastolic BP (Right Arm)" for="systolic_bp_right"
+                       invisible="state in ['cancel','done'] and not systolic_bp_right and not diastolic_bp_right"/>
+                <div class="o_row" name="div_systolic_bp_right"
+                     invisible="state in ['cancel','done'] and not systolic_bp_right and not diastolic_bp_right">
+                    <div class="oe_inline" style="display: inline;">
+                        <field name="systolic_bp_right" class="oe_inline" readonly="state in ['cancel','done']"/>/<field name="diastolic_bp_right" class="oe_inline" readonly="state in ['cancel','done']"/>
+                    </div>
+                </div>
+            </xpath>
+            <xpath expr="//label[@for='rbs']" position="attributes">
+                <attribute name="for">rbs_reading</attribute>
+            </xpath>
+            <xpath expr="//field[@name='rbs']" position="replace">
+                <field name="rbs_reading" readonly="state in ['cancel','done']"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
